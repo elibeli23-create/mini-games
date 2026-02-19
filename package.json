@@ -1,0 +1,9 @@
+{
+  "name": "arcade-portfolio",
+  "version": "1.0.0",
+  "description": "An interactive arcade game portfolio",
+  "main": "index.html",
+  "scripts": {
+    "dev": "python -m http.server 8000"
+  }
+}

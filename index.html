@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arcade - Play Games Online</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div id="menu-screen" class="screen active">
+            <h1 class="title">Arcade</h1>
+            <p class="subtitle">Choose a game to play</p>
+            <div class="game-menu" id="game-menu">
+                <div class="game-box">
+                    <button class="game-btn" onclick="startGame('chess')">
+                        <span class="game-icon">♟</span>
+                        <span class="game-name">Chess</span>
+                    </button>
+                    <p class="game-rules">Play against an AI opponent. Use strategy and tactics to checkmate your enemy.</p>
+                </div>
+                <div class="game-box">
+                    <button class="game-btn" onclick="startGame('spaceshooter')">
+                        <span class="game-icon">🚀</span>
+                        <span class="game-name">Space Shooter</span>
+                    </button>
+                    <p class="game-rules">Dodge enemies and shoot them down. Collect coins to unlock upgrades and new ships!</p>
+                </div>
+                <div class="game-box">
+                    <button class="game-btn" onclick="startGame('dinorun')">
+                        <span class="game-icon">🦕</span>
+                        <span class="game-name">Dino Run</span>
+                    </button>
+                    <p class="game-rules">Jump over cacti and duck under birds. Never stop running and beat your high score!</p>
+                </div>
+                <div class="game-box">
+                    <button class="game-btn" onclick="startGame('galaxyrun')">
+                        <span class="game-icon">🌌</span>
+                        <span class="game-name">Galaxy Run</span>
+                    </button>
+                    <p class="game-rules">Navigate through 7 challenging levels. Avoid obstacles and reach the portal to advance!</p>
+                </div>
+                <div class="game-box">
+                    <button class="game-btn" onclick="startGame('crossyroad')">
+                        <span class="game-icon">🐔</span>
+                        <span class="game-name">Crossy Road</span>
+                    </button>
+                    <p class="game-rules">Help the chicken cross roads and rivers. Avoid cars and jump on logs to stay alive!</p>
+                </div>
+                <div class="game-box">
+                    <button class="game-btn" onclick="startGame('colormemory')">
+                        <span class="game-icon">🎨</span>
+                        <span class="game-name">Memory Challenge</span>
+                    </button>
+                    <p class="game-rules">Watch the color sequence and repeat it. Three difficulty levels to test your memory!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Space Shooter Game -->
+        <div id="spaceshooter-screen" class="screen">
+            <div id="ss-game-container">
+                <div id="ss-ui">
+                    <div id="ss-score">Score: 0</div>
+                    <div id="ss-level">Level: 1</div>
+                    <div id="ss-ships-left">Ships: 0</div>
+                    <div id="ss-lives">Lives: 3</div>
+                    <div id="ss-coins-display">Coins: 0</div>
+                    <button id="ss-menu-btn-corner" onclick="backToMenu()">Menu</button>
+                </div>
+                <canvas id="ssGameCanvas"></canvas>
+                <div id="ss-menu" class="ss-overlay">
+                    <h1>Space Shooter</h1>
+                    <div id="ss-home-level-display">Current Level: 1</div>
+                    <p>Use Arrow Keys or WASD to move. Space to shoot.</p>
+                    <div class="ss-menu-buttons">
+                        <button id="ss-start-btn">Play</button>
+                        <button id="ss-shop-btn">Upgrades & Ships</button>
+                    </div>
+                </div>
+                <div id="ss-shop" class="ss-overlay ss-hidden">
+                    <h1>Hangar & Upgrades</h1>
+                    <div class="ss-shop-content">
+                        <div class="ss-coin-total">Total Coins: <span id="ss-shop-coins">0</span></div>
+                        <div class="ss-upgrade-item">
+                            <span>Fire Rate (Level <span id="ss-fire-rate-lvl">1</span>)</span>
+                            <button id="ss-upgrade-fire-rate">Upgrade (50 Coins)</button>
+                        </div>
+                        <div class="ss-upgrade-item">
+                            <span>Double Lasers Unlocked: <span id="ss-double-unlocked">No</span></span>
+                            <button id="ss-buy-double">Buy (200 Coins)</button>
+                        </div>
+                        <div class="ss-ship-select">
+                            <h3>Select Ship</h3>
+                            <div class="ss-ship-options">
+                                <button class="ss-ship-opt active" data-ship="classic">Classic</button>
+                                <button class="ss-ship-opt" data-ship="striker" id="ss-buy-striker">Striker (500 Coins)</button>
+                            </div>
+                        </div>
+                    </div>
+                    <button id="ss-close-shop">Back to Menu</button>
+                </div>
+                <div id="ss-game-over" class="ss-overlay ss-hidden">
+                    <h1>Game Over</h1>
+                    <p id="ss-final-score">Score: 0</p>
+                    <button id="ss-restart-btn">Try Again</button>
+                </div>
+                <div id="ss-level-up" class="ss-overlay ss-hidden">
+                    <h1 style="color: #ffd700;">Level Complete!</h1>
+                    <p id="ss-level-up-text">Prepare for the next wave...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chess Game -->
+        <div id="chess-screen" class="screen">
+            <div class="game-header">
+                <h2>♟ Chess</h2>
+                <button class="back-btn" onclick="backToMenu()">← Back</button>
+            </div>
+            <div id="chess-game-container">
+                <div id="chess-status" class="white-turn">White's Turn</div>
+                <div id="chessboard"></div>
+                <div class="chess-controls">
+                    <button id="chess-reset-btn" class="chess-btn">Reset Match</button>
+                </div>
+                <div id="move-history">Moves: None</div>
+            </div>
+        </div>
+
+        <!-- Dino Run Game -->
+        <div id="dinorun-screen" class="screen">
+            <div class="game-header">
+                <h2>🦕 Dino Run</h2>
+                <button class="back-btn" onclick="backToMenu()">← Back</button>
+            </div>
+            <div id="dr-game-container">
+                <canvas id="drGameCanvas"></canvas>
+                <div id="dr-ui">
+                    <div class="dr-score-container">HI <span id="dr-high-score">00000</span> <span id="dr-score">00000</span></div>
+                </div>
+                <div id="dr-game-over-message" style="display: none;">
+                    <h1>GAME OVER!</h1>
+                    <p>Press Space to Restart</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Color Memory Challenge Game -->
+        <div id="colormemory-screen" class="screen">
+            <div class="game-header">
+                <h2>🎨 Color Memory Challenge</h2>
+                <button class="back-btn" onclick="backToMenu()">← Back</button>
+            </div>
+            <div id="cm-container">
+                <div id="cm-menu" class="cm-menu">
+                    <h2>Select Difficulty</h2>
+                    <button class="cm-difficulty-btn cm-easy" onclick="colorMemoryGame.startGame('easy')">Easy</button>
+                    <button class="cm-difficulty-btn cm-medium" onclick="colorMemoryGame.startGame('medium')">Fun</button>
+                    <button class="cm-difficulty-btn cm-hard" onclick="colorMemoryGame.startGame('hard')">Hard</button>
+                    <div class="cm-instructions">
+                        <h3>How to Play:</h3>
+                        <p>Watch the color sequence, then repeat it by clicking the colors in the correct order!</p>
+                        <p><strong>Easy:</strong> 4 colors, slow speed</p>
+                        <p><strong>Fun:</strong> 6 colors, medium speed</p>
+                        <p><strong>Hard:</strong> 8 colors, fast speed</p>
+                    </div>
+                </div>
+
+                <div id="cm-game-screen" class="cm-game-screen" style="display: none;">
+                    <div class="cm-game-info">
+                        <div class="cm-score">
+                            <span>Level: <span id="cm-level">1</span></span>
+                            <span>Score: <span id="cm-score">0</span></span>
+                        </div>
+                        <div class="cm-difficulty-display">
+                            Difficulty: <span id="cm-currentDifficulty">-</span>
+                        </div>
+                    </div>
+
+                    <div class="cm-game-board" id="cm-gameBoard"></div>
+
+                    <div class="cm-controls">
+                        <button class="cm-btn" id="cm-startBtn" onclick="colorMemoryGame.nextRound()">Start</button>
+                        <button class="cm-btn" id="cm-backBtn" onclick="colorMemoryGame.backToMenu()">Back to Menu</button>
+                    </div>
+
+                    <div class="cm-message" id="cm-message"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Crossy Road Game -->
+        <div id="crossyroad-screen" class="screen">
+            <div class="game-header">
+                <h2>🐔 Crossy Road</h2>
+                <button class="back-btn" onclick="backToMenu()">← Back</button>
+            </div>
+            <div id="cr-game-container">
+                <div id="cr-header">
+                    <h1>CROSSY ROAD</h1>
+                    <div id="cr-score-container">
+                        <div id="cr-score-display">Score: <span id="cr-score">0</span></div>
+                        <div id="cr-high-score-display">Best: <span id="cr-highScore">0</span></div>
+                    </div>
+                </div>
+                <canvas id="crGameCanvas"></canvas>
+                <div id="cr-instructions">
+                    <p>Use ARROW KEYS or WASD to move</p>
+                    <p>Avoid cars and rivers! Jump on logs to cross water!</p>
+                </div>
+                <div id="cr-gameOverScreen" class="cr-game-over cr-hidden">
+                    <h2>GAME OVER!</h2>
+                    <p>Final Score: <span id="cr-finalScore">0</span></p>
+                    <button id="cr-restartBtn" class="cr-restart-btn" onclick="crossyRoadGame.restart()">Play Again</button>
+                </div>
+                <div id="cr-startScreen" class="cr-start-screen">
+                    <h2>CROSSY ROAD</h2>
+                    <p>Help the chicken cross the endless roads and rivers!</p>
+                    <p>How high can you score?</p>
+                    <button id="cr-startBtn" class="cr-start-btn" onclick="crossyRoadGame.startGamePlay()">Start Game</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Galaxy Run Game -->
+        <div id="galaxyrun-screen" class="screen">
+            <div class="game-header">
+                <h2>🌌 Galaxy Run</h2>
+                <button class="back-btn" onclick="backToMenu()">← Back</button>
+            </div>
+            <div id="gr-game-container">
+                <canvas id="grGameCanvas"></canvas>
+                <div id="gr-ui">
+                    <div id="gr-score">Level: 1 (Neon Teal) | Level Score: 0/10 | High Score: 0</div>
+                    <div id="gr-message" style="display: none;">Click to Start</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
